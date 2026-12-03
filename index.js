@@ -59,6 +59,44 @@ if (token) {
     bot.sendMessage(msg.chat.id, joke);
   });
 
+bot.onText(/\/anime(?:@\w+)?\s+(.+)/i, async (msg, match) => {
+  const animeName = match[1].trim();
+
+  try {
+    bot.sendMessage(msg.chat.id, "🔎 Searching anime...");
+
+    const response = await fetch(
+      `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(animeName)}&limit=1`
+    );
+
+    if (!response.ok) {
+      throw new Error("Anime search failed");
+    }
+
+    const result = await response.json();
+    const anime = result.data[0];
+
+    if (!anime) {
+      return bot.sendMessage(msg.chat.id, "❌ Anime not found!");
+    }
+
+    const message =
+      `☠️ 7K-REAPER ANIME SEARCH\n\n` +
+      `🎬 Title: ${anime.title}\n` +
+      `⭐ Score: ${anime.score ?? "N/A"}\n` +
+      `📺 Episodes: ${anime.episodes ?? "Unknown"}\n` +
+      `📌 Status: ${anime.status ?? "Unknown"}\n\n` +
+      `📝 Synopsis:\n${(anime.synopsis || "No synopsis available.").slice(0, 700)}\n\n` +
+      `🔗 More info: ${anime.url}`;
+
+    bot.sendMessage(msg.chat.id, message);
+
+  } catch (error) {
+    bot.sendMessage(msg.chat.id, "❌ Search failed. Try again later.");
+    console.error(error);
+  }
+});
+
   const spamTracker = new Map();
 
   bot.on("message", (msg) => {
