@@ -59,6 +59,30 @@ if (token) {
     bot.sendMessage(msg.chat.id, joke);
   });
 
+  const spamTracker = new Map();
+
+  bot.on("message", (msg) => {
+    if (msg.chat.type === "private") return;
+    if (!msg.from || !msg.text) return;
+    if (msg.text.startsWith("/")) return;
+
+    const key = `${msg.chat.id}:${msg.from.id}`;
+    const now = Date.now();
+
+    const recent = (spamTracker.get(key) || [])
+      .filter(time => now - time < 5000);
+
+    recent.push(now);
+    spamTracker.set(key, recent);
+
+    if (recent.length === 6) {
+      bot.sendMessage(
+        msg.chat.id,
+        `⚠️ @${msg.from.username || msg.from.first_name}, slow down! You're sending messages too quickly.`
+      );
+    }
+  });
+
 } else {
   console.log("Telegram token is missing!");
 }
