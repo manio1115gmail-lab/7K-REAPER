@@ -47,7 +47,16 @@ if (token) {
       })
     );
   });
+bot.onText(/\/game/, (msg) => {
+  const games =
+    "🎮 7K-REAPER GAMING LINKS\n\n" +
+    "🔥 Free Fire: https://ff.garena.com/\n\n"+
+    "🎯 PUBG Mobile: https://www.pubgmobile.com/\n\n" +
+    "🚗 GTA: https://www.rockstargames.com/\n\n" +
+    "💀 Call of Duty Mobile: https://www.callofduty.com/mobile";
 
+  bot.sendMessage(msg.chat.id, games);
+});
   bot.onText(/\/joke/, (msg) => {
     const jokes = [
       "Why did the computer get cold? It left its Windows open!",
