@@ -75,7 +75,8 @@ bot.onText(/\/anime(?:@\w+)?\s+(.+)/i, async (msg, match) => {
     bot.sendMessage(msg.chat.id, "🔎 Searching anime...");
 
     const response = await fetch(
-  https://api.tenrai.org/v1/anime?q=${encodeURIComponent(animeName)}&limit=1`
+      `https://api.tenrai.org/v1/anime?q=$DIL0&limit=1`
+    );
     );
 
     if (!response.ok) {
