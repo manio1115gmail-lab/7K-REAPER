@@ -110,6 +110,36 @@ bot.onText(/\/roastme/, (msg) => {
   const roast = roasts[Math.floor(Math.random() * roasts.length)];
   bot.sendMessage(msg.chat.id, `You asked for it 😭: ${roast}`);
 });
+bot.onText(/\/sensi(?:\s+(.+))?/i, (msg, match) => {
+  const details = match[1] || "Redmi 13C Free Fire";
+  const parts = details.trim().split(/\s+/);
+
+  const game = /max/i.test(details)
+    ? "Free Fire MAX"
+    : "Free Fire";
+
+  const phone = details
+    .replace(/free\s*fire\s*max|free\s*fire|max/ig, "")
+    .trim() || "Redmi 13C";
+
+  const settings = [
+    ["General", 180],
+    ["Red Dot", 170],
+    ["2x Scope", 160],
+    ["4x Scope", 150],
+    ["Sniper Scope", 90],
+    ["Free Look", 140]
+  ];
+
+  const result = settings
+    .map(([name, value]) => `${name}: ${value}`)
+    .join("\n");
+
+  bot.sendMessage(
+    msg.chat.id,
+    `🎯 SENSITIVITY GENERATOR\n\n📱 Phone: ${phone}\n🎮 Game: ${game}\n\n${result}\n\nThese are starting values. Test and adjust them on your device!`
+  );
+});
 } else {
   console.log("Telegram token is missing!");
 }
