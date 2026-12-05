@@ -96,6 +96,8 @@ bot.onText(/\/game/, (msg) => {
   console.log("Telegram token is missing!");
 }
 
+
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log("7K-REAPER is running!");
