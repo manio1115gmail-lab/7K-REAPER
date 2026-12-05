@@ -101,9 +101,10 @@ const roasts = [
   "You're built like a software update nobody asked for."
 ];
 
-bot.onText(/\/roast/, (msg) => {
+bot.onText(/\/roast(?:\s+(@[A-Za-z0-9_]+))?(?=\s|$)/, (msg, match) => {
+  const target = match[1] || "You";
   const roast = roasts[Math.floor(Math.random() * roasts.length)];
-  bot.sendMessage(msg.chat.id, roast);
+  bot.sendMessage(msg.chat.id, `${target}, ${roast}`);
 });
 bot.onText(/\/roastme/, (msg) => {
   const roast = roasts[Math.floor(Math.random() * roasts.length)];
