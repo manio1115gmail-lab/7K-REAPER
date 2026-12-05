@@ -111,33 +111,42 @@ bot.onText(/\/roastme/, (msg) => {
   bot.sendMessage(msg.chat.id, `You asked for it 😭: ${roast}`);
 });
 bot.onText(/\/sensi(?:\s+(.+))?/i, (msg, match) => {
-  const details = match[1] || "Redmi 13C Free Fire";
-  const parts = details.trim().split(/\s+/);
+  const details = (match[1] || "Redmi 13C Free Fire").trim();
 
-  const game = /max/i.test(details)
+  const game = /free fire max/i.test(details)
     ? "Free Fire MAX"
     : "Free Fire";
 
   const phone = details
-    .replace(/free\s*fire\s*max|free\s*fire|max/ig, "")
-    .trim() || "Redmi 13C";
+    .replace(/free fire max|free fire/ig, "")
+    .trim() || "Unknown phone";
 
-  const settings = [
-    ["General", 180],
-    ["Red Dot", 170],
-    ["2x Scope", 160],
-    ["4x Scope", 150],
-    ["Sniper Scope", 90],
-    ["Free Look", 140]
+  const presets = {
+    "redmi 13c": [185, 175, 165, 155, 95, 145],
+    "iphone 11": [180, 170, 160, 150, 90, 140],
+    "iphone 12": [185, 175, 165, 155, 95, 145],
+    "samsung a14": [180, 170, 160, 150, 90, 140],
+    "tecno spark 10": [185, 175, 165, 155, 95, 145]
+  };
+
+  const key = phone.toLowerCase();
+  const values = presets[key] || [180, 170, 160, 150, 90, 140];
+
+  const names = [
+    "General",
+    "Red Dot",
+    "2x Scope",
+    "4x Scope",
+    "Sniper Scope",
+    "Free Look"
   ];
 
-  const result = settings
-    .map(([name, value]) => `${name}: ${value}`)
+  const result = names
+    .map((name, i) => `${name}: ${values[i]}`)
     .join("\n");
 
-  bot.sendMessage(
-    msg.chat.id,
-    `🎯 SENSITIVITY GENERATOR\n\n📱 Phone: ${phone}\n🎮 Game: ${game}\n\n${result}\n\nThese are starting values. Test and adjust them on your device!`
+  bot.sendMessage(msg.chat.id,
+    `🎯 ${game} SENSITIVITY\n\n📱 Phone: ${phone}\n\n${result}\n\nThese are starting presets. Adjust them through gameplay testing.`
   );
 });
 } else {
