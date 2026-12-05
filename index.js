@@ -105,6 +105,10 @@ bot.onText(/\/roast/, (msg) => {
   const roast = roasts[Math.floor(Math.random() * roasts.length)];
   bot.sendMessage(msg.chat.id, roast);
 });
+bot.onText(/\/roastme/, (msg) => {
+  const roast = roasts[Math.floor(Math.random() * roasts.length)];
+  bot.sendMessage(msg.chat.id, `You asked for it 😭: ${roast}`);
+});
 } else {
   console.log("Telegram token is missing!");
 }
