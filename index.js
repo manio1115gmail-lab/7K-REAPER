@@ -102,20 +102,5 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log("7K-REAPER is running!");
 });
-const roasts = [
-  "Your brain is still buffering 😭",
-  "Even Google can't find your common sense.",
-  "You're the reason instructions have pictures.",
-  "Your Wi-Fi has a stronger connection than your brain.",
-  "You're running on 1% intelligence and no charger.",
-  "Even your shadow leaves you on read.",
-  "You're built like a software update nobody asked for."
-];
 
-bot.onText(/\/roast(?:\s+(.+))?/, (msg, match) => {
-  const target = match[1] || "you";
-  const roast = roasts[Math.floor(Math.random() * roasts.length)];
-
-  bot.sendMessage(msg.chat.id, `${target}, ${roast}`);
-});
  
