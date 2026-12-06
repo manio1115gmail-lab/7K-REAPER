@@ -12,6 +12,15 @@ const token = process.env.TELEGRAM_BOT_TOKEN;
 
 if (token) {
   const bot = new TelegramBot(token, { polling: true });
+bot.setMyCommands([
+  { command: "start", description: "Start 7K-REAPER" },
+  { command: "help", description: "Show all commands" },
+  { command: "joke", description: "Random joke" },
+  { command: "game", description: "Gaming links" },
+  { command: "roast", description: "Roast someone" },
+  { command: "roastme", description: "Roast yourself" },
+  { command: "sensi", description: "Sensitivity generator" }
+]);
 
   bot.onText(/\/start/, (msg) => {
     bot.sendMessage(msg.chat.id,
