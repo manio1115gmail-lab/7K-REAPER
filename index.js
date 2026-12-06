@@ -19,7 +19,8 @@ bot.setMyCommands([
   { command: "game", description: "Gaming links" },
   { command: "roast", description: "Roast someone" },
   { command: "roastme", description: "Roast yourself" },
-  { command: "sensi", description: "Sensitivity generator" }
+  { command: "sensi", description: "Sensitivity generator" },
+{ command: "topup", description: "Free Fire top-up contact" }
 ]);
 
   bot.onText(/\/start/, (msg) => {
@@ -156,6 +157,12 @@ bot.onText(/\/sensi(?:\s+(.+))?/i, (msg, match) => {
 
   bot.sendMessage(msg.chat.id,
     `🎯 ${game} SENSITIVITY\n\n📱 Phone: ${phone}\n\n${result}\n\nThese are starting presets. Adjust them through gameplay testing.`
+  );
+});
+bot.onText(/\/topup/, (msg) => {
+  bot.sendMessage(
+    msg.chat.id,
+    "💎 NEED FREE FIRE DIAMONDS?\n\nContact me on WhatsApp for top-ups!\n\n📱 WhatsApp: +2349011825735"
   );
 });
 } else {
